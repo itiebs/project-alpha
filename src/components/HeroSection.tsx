@@ -215,14 +215,14 @@ export default function HeroSection() {
       <ProjectAlphaLogo interactionRef={interactionRef} />
       <AstronautSequenceCanvas interactionRef={interactionRef} isVisibleRef={isVisibleRef} />
 
-      {/* Translucent bottom gradient melting spacecraft into Section 2 (#080808) */}
+      {/* Translucent bottom gradient melting spacecraft into Section 2 (#04030A) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[28vh]"
         style={{
           zIndex: 30,
           background:
-            "linear-gradient(to top, #080808 0%, rgba(8, 8, 8, 0.72) 45%, rgba(8, 8, 8, 0) 100%)",
+            "linear-gradient(to top, #04030A 0%, rgba(4, 3, 10, 0.74) 45%, rgba(4, 3, 10, 0) 100%)",
         }}
       />
 

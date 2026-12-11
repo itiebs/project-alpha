@@ -1,41 +1,58 @@
 "use client";
 
-import WorldClocks from "@/components/WorldClocks";
+import AnimatedWords from "@/components/AnimatedText";
 
 interface AboutAndTeamSectionProps {
   onOpenRegister: () => void;
 }
 
-const COMMITTEE_UNITS = [
+const LEADERS = [
   {
-    role: "Project Chairs",
-    unit: "Chapter Leadership",
-    scope: "Event direction, GP Square operations, and leaderboard oversight.",
+    name: "Nemika Aluthgedara",
+    role: "Chairperson, IEEE EMBS of IIT",
+    email: "nemika.20250174@iit.ac.lk",
   },
   {
-    role: "Technical & Scanner Lead",
-    unit: "Platform Engineering",
-    scope: "In-app QR decoder, server-side clock locks, and live scoring engine.",
+    name: "Naduni Samarawickrama",
+    role: "Project Co-Chairperson, Project Alpha",
+    email: "naduni.20250538@iit.ac.lk",
   },
   {
-    role: "Route & Clue Architects",
-    unit: "Challenge Design",
-    scope: "CS & EMBS health-tech prompts, parallel routes, and HTML-comment puzzles.",
+    name: "Nethum Liyanage",
+    role: "Project Co-Chairperson, Project Alpha",
+    email: "nethum.20250172@iit.ac.lk",
   },
-  {
-    role: "Checkpoint Marshals",
-    unit: "On-Site Operations",
-    scope: "GP Square & Spencer Building volunteer supervision and fair-play checks.",
-  },
+];
+
+const CREW_DIVISIONS = [
+  { name: "Logistics Team", scope: "Event setup, coordination, and smooth execution." },
+  { name: "Industry Outreach Team", scope: "Company communication and partnerships." },
+  { name: "Delegate Handling Team", scope: "Participant engagement and onboarding." },
+  { name: "PR & Secretarial Team", scope: "Content writing and communications." },
+  { name: "Publicity & Visuals Team", scope: "Video editing and event promotion." },
+  { name: "Design Team", scope: "Posters, graphics, and creative assets." },
+  { name: "Web & Technical Team", scope: "QR systems, platform, and technical support." },
 ];
 
 export default function AboutAndTeamSection({ onOpenRegister }: AboutAndTeamSectionProps) {
   return (
-    <div className="w-full bg-[#080808]">
+    <div className="relative w-full overflow-hidden bg-[#04030A]">
+      {/* Cosmic Aurora Glow between EMBS & Team */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-24 -right-32 h-[520px] w-[520px] rounded-full bg-[#A44DFF]/15"
+        style={{ filter: "blur(120px)" }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-24 -left-32 h-[480px] w-[480px] rounded-full bg-[#EE2E98]/12"
+        style={{ filter: "blur(120px)" }}
+      />
+
       {/* About IEEE EMBS IIT */}
       <section
         id="embs"
-        className="mx-auto max-w-[1280px] border-t border-[#E1E5E5]/10 px-5 py-24 md:px-8 md:py-32"
+        className="relative z-10 mx-auto max-w-[1280px] border-t border-[#A44DFF]/20 px-5 py-24 md:px-8 md:py-32"
         aria-label="About IEEE EMBS IIT"
       >
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
@@ -43,25 +60,28 @@ export default function AboutAndTeamSection({ onOpenRegister }: AboutAndTeamSect
             <img
               src="/logos/ieee-embs-white.png"
               alt="IEEE EMBS Student Branch Chapter of IIT"
-              className="h-10 w-auto object-contain opacity-90"
+              className="h-10 w-auto object-contain opacity-95"
             />
-            <h2 className="sub-display-headline mt-7">
-              BUILT BY IEEE EMBS IIT
-            </h2>
+            <AnimatedWords
+              as="h2"
+              text="BUILT BY IEEE EMBS OF IIT"
+              highlightWords={["IEEE", "EMBS"]}
+              className="sub-display-headline mt-7"
+            />
           </div>
 
           <div className="space-y-5 lg:col-span-7">
             <p className="body-copy max-w-[62ch]">
-              The IEEE Engineering in Medicine and Biology Society (EMBS) Student Branch Chapter at the Informatics Institute of Technology connects computer science, biomedical engineering, and real-world problem solving through technical competitions and campus-wide experiences.
+              The IEEE Engineering in Medicine and Biology Society (EMBS) at IIT is a student-led chapter established to bridge information technology, engineering, medicine, and biology through workshops, meetups, and interactive competitions.
             </p>
             <p className="body-copy max-w-[62ch]">
-              Project Alpha brings together fast campus navigation, health-tech and CS trivia, and fair-play digital engineering across GP Square and the Spencer Building.
+              Following initiatives like Paranoia &apos;26, Project Alpha brings biomedical concepts, logical thinking, and QR-code puzzle solving into a campus-wide mystery coming soon.
             </p>
             <div className="pt-2">
               <button
                 type="button"
                 onClick={onOpenRegister}
-                className="inline-flex h-[52px] cursor-pointer items-center justify-center rounded-full bg-[#E1E5E5] px-6 text-[16px] font-medium text-[#080808] transition-[background-color] duration-200 hover:bg-white"
+                className="inline-flex h-[52px] cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#E8E6F4] via-[#FFFFFF] to-[#DCD3FF] px-7 text-[16px] font-medium text-[#04030A] shadow-[0_0_26px_rgba(164,77,255,0.3)] transition-[transform,box-shadow] duration-200 hover:scale-[1.02]"
               >
                 Register Now
               </button>
@@ -73,47 +93,50 @@ export default function AboutAndTeamSection({ onOpenRegister }: AboutAndTeamSect
       {/* The Organizing Team */}
       <section
         id="team"
-        className="mx-auto max-w-[1280px] border-t border-[#E1E5E5]/10 px-5 py-24 md:px-8 md:py-28"
+        className="relative z-10 mx-auto max-w-[1280px] border-t border-[#A44DFF]/20 px-5 py-24 md:px-8 md:py-28"
         aria-label="The Team"
       >
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <h2 className="sub-display-headline">THE TEAM</h2>
+          <AnimatedWords
+            as="h2"
+            text="THE ORGANIZING TEAM"
+            highlightWords={["ORGANIZING", "TEAM"]}
+            className="sub-display-headline"
+          />
           <p className="small-copy max-w-[46ch]">
-            Organized by the Project Alpha committee of IEEE EMBS Student Branch Chapter of IIT.
+            Led by the Project Alpha committee at IEEE EMBS Student Branch Chapter of IIT.
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 divide-y divide-[#E1E5E5]/10 border-t border-b border-[#E1E5E5]/10 md:grid-cols-2 md:divide-y-0">
-          {COMMITTEE_UNITS.map((member, idx) => (
-            <div
-              key={member.role}
-              className={`py-7 ${
-                idx % 2 === 0 ? "md:pr-10" : "md:border-l md:border-[#E1E5E5]/10 md:pl-10"
-              } ${idx >= 2 ? "md:border-t md:border-[#E1E5E5]/10" : ""}`}
-            >
-              <div className="text-[14px] text-[#838A8F]">{member.unit}</div>
-              <div className="mt-1.5 text-[18px] font-medium text-[#E1E5E5]">{member.role}</div>
-              <p className="mt-2 max-w-[46ch] text-[14px] leading-[1.5] text-[#C0C4C6]">
-                {member.scope}
-              </p>
+        {/* Chairpersons & Co-Chairpersons */}
+        <div className="mt-12 grid grid-cols-1 divide-y divide-[#A44DFF]/20 border-t border-b border-[#A44DFF]/20 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {LEADERS.map((person) => (
+            <div key={person.email} className="py-7 md:px-7 md:first:pl-0 md:last:pr-0">
+              <div className="text-[14px] text-[#3AE8FF]">{person.role}</div>
+              <div className="mt-1.5 text-[18px] font-medium text-[#E8E6F4]">{person.name}</div>
+              <a
+                href={`mailto:${person.email}`}
+                className="mt-2 inline-block text-[14px] text-[#C4BED6] transition-colors duration-200 hover:text-[#EE2E98]"
+              >
+                {person.email}
+              </a>
             </div>
           ))}
         </div>
-      </section>
 
-      {/* Footer with Live World Clocks */}
-      <footer className="mx-auto max-w-[1280px] border-t border-[#E1E5E5]/10 px-5 py-12 md:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <span className="font-wordmark text-[18px] tracking-[0.05em] text-[#E1E5E5]">
-              PROJECT ALPHA
-            </span>
-            <span className="text-[14px] text-[#838A8F]">projectalpha.embs.iit.lk</span>
+        {/* Volunteer Crew Divisions */}
+        <div className="mt-14">
+          <h3 className="text-[18px] font-medium text-[#E8E6F4]">Volunteer Crew Divisions</h3>
+          <div className="mt-6 grid grid-cols-1 divide-y divide-[#A44DFF]/15 border-t border-b border-[#A44DFF]/15 sm:grid-cols-2 lg:grid-cols-3">
+            {CREW_DIVISIONS.map((unit) => (
+              <div key={unit.name} className="py-5 sm:pr-6">
+                <div className="text-[16px] font-medium text-[#E8E6F4]">{unit.name}</div>
+                <p className="mt-1 text-[14px] text-[#8E88A6]">{unit.scope}</p>
+              </div>
+            ))}
           </div>
-
-          <WorldClocks />
         </div>
-      </footer>
+      </section>
     </div>
   );
 }

@@ -7,8 +7,9 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: "About Project", href: "#infrastructure" },
-  { label: "Gameplay", href: "#gameplay" },
+  { label: "About Project", href: "#statement" },
+  { label: "Trail Map", href: "#infrastructure" },
+  { label: "Team Pass", href: "#gallery" },
   { label: "About EMBS", href: "#embs" },
   { label: "The Team", href: "#team" },
 ];
@@ -30,43 +31,32 @@ export default function Navbar({ onOpenRegister }: NavbarProps) {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         scrolled
-          ? "border-b border-[#E1E5E5]/10 bg-[#08080A]/86 backdrop-blur-md"
-          : "border-b border-transparent bg-gradient-to-b from-[#08080A]/78 via-[#08080A]/36 to-transparent"
+          ? "border-b border-[#A44DFF]/20 bg-[#04030A]/82 backdrop-blur-md"
+          : "border-b border-transparent bg-gradient-to-b from-[#04030A]/80 via-[#04030A]/38 to-transparent"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 px-4 sm:h-20 sm:px-6 md:px-8">
-        {/* Left: Engraved Round Emblem + Serif Wordmark */}
+        {/* Left: Official logo.png */}
         <a
           href="#hero"
-          className="group flex shrink-0 items-center gap-2 text-[#E1E5E5] no-underline sm:gap-3"
+          className="group flex shrink-0 items-center no-underline"
           aria-label="Project Alpha Home"
         >
-          <svg
-            width="30"
-            height="30"
-            viewBox="0 0 36 36"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-7 w-7 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 sm:h-[34px] sm:w-[34px]"
-          >
-            <circle cx="18" cy="18" r="16.5" stroke="#E1E5E5" strokeOpacity="0.72" strokeWidth="1" />
-            <circle cx="18" cy="18" r="12.5" stroke="#C0C4C6" strokeOpacity="0.5" strokeWidth="0.75" />
-            <path d="M11.5 24L18 10L24.5 24H21.4L18 16.4L14.6 24H11.5Z" fill="#E1E5E5" />
-            <rect x="14.5" y="20.5" width="7" height="1.2" fill="#080808" />
-          </svg>
-          <span className="font-wordmark text-[17px] tracking-[0.04em] text-[#E1E5E5] sm:text-[21px] md:text-[23px]">
-            PROJECT ALPHA
-          </span>
+          <img
+            src="/logo.png"
+            alt="PROJECT ALPHA"
+            className="h-7 w-auto object-contain drop-shadow-[0_0_12px_rgba(164,77,255,0.55)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 sm:h-8 md:h-9"
+          />
         </a>
 
         {/* Center: Compact single-line nav links */}
-        <nav aria-label="Primary Navigation" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Primary Navigation" className="hidden items-center gap-6 lg:flex">
           {NAV_LINKS.map((item, idx) => (
             <a
               key={item.href}
               href={item.href}
               className={`whitespace-nowrap text-[14px] font-medium tracking-[0.01em] transition-colors duration-200 hover:text-white ${
-                idx === 0 ? "text-[#FFFFFF]" : "text-[#C0C4C6]"
+                idx === 0 ? "text-[#FFFFFF]" : "text-[#C4BED6]"
               }`}
             >
               {item.label}
@@ -74,12 +64,12 @@ export default function Navbar({ onOpenRegister }: NavbarProps) {
           ))}
         </nav>
 
-        {/* Right: Register Now dark pill + Mobile toggle */}
+        {/* Right: Register Now pill + Mobile toggle */}
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <button
             type="button"
             onClick={onOpenRegister}
-            className="inline-flex h-9 cursor-pointer items-center justify-center whitespace-nowrap rounded-full border border-[#E1E5E5]/20 bg-[#1C2227]/95 px-3.5 text-[13px] font-medium text-[#E1E5E5] transition-[background-color,border-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#E1E5E5]/45 hover:bg-[#20272C] sm:h-11 sm:px-5 sm:text-[14px] md:h-12 md:px-6 md:text-[15px]"
+            className="inline-flex h-9 cursor-pointer items-center justify-center whitespace-nowrap rounded-full border border-[#A44DFF]/45 bg-[#141024]/90 px-3.5 text-[13px] font-medium text-[#E8E6F4] shadow-[0_0_20px_rgba(164,77,255,0.22)] transition-[background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#3AE8FF]/70 hover:bg-[#1C1633] hover:shadow-[0_0_26px_rgba(238,46,152,0.35)] sm:h-11 sm:px-5 sm:text-[14px] md:h-11 md:px-6"
           >
             Register Now
           </button>
@@ -89,7 +79,7 @@ export default function Navbar({ onOpenRegister }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#E1E5E5]/20 bg-[#1C2227]/90 text-[#E1E5E5] sm:h-11 sm:w-11 md:hidden"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#A44DFF]/30 bg-[#141024]/90 text-[#E8E6F4] sm:h-11 sm:w-11 lg:hidden"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
               {mobileOpen ? (
@@ -104,14 +94,14 @@ export default function Navbar({ onOpenRegister }: NavbarProps) {
 
       {/* Mobile Menu Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[#E1E5E5]/10 bg-[#08080A]/96 px-6 py-5 backdrop-blur-lg md:hidden">
+        <div className="border-t border-[#A44DFF]/20 bg-[#070512]/96 px-6 py-5 backdrop-blur-lg lg:hidden">
           <nav className="flex flex-col gap-4">
             {NAV_LINKS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="text-[16px] font-medium text-[#DFE3E3] transition-colors duration-200 hover:text-white"
+                className="text-[16px] font-medium text-[#E8E6F4] transition-colors duration-200 hover:text-[#3AE8FF]"
               >
                 {item.label}
               </a>
