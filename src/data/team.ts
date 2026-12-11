@@ -33,13 +33,14 @@ export const TEAM_ROSTER: TeamMember[] = [
   },
   {
     id: "exco-4",
-    name: "Vice Chairperson",
-    position: "Executive Committee · IEEE EMBS IIT",
+    name: "Amodh Gunawardana",
+    position: "Secretary · IEEE EMBS IIT · Project Oversight",
     tier: "EXCO",
+    src: "/team/amodh.webp",
   },
   {
     id: "exco-5",
-    name: "Secretary",
+    name: "Vice Chairperson",
     position: "Executive Committee · IEEE EMBS IIT",
     tier: "EXCO",
   },

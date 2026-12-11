@@ -123,14 +123,14 @@ export function strike(t: number) {
 }
 
 const FRAMES = [
-  { x: 0, y: 0.1, z: 0, s: 1 },
-  { x: 3.7, y: 0.9, z: -3.2, s: 0.55 },
-  { x: 6.4, y: -0.2, z: -1.2, s: 0.85 },
-  { x: 9.6, y: 0.7, z: -4.2, s: 0.5 },
-  { x: 12.2, y: 0, z: -0.6, s: 0.95 },
-  { x: 15.4, y: 0.8, z: -2.8, s: 0.6 },
+  { x: 0, y: 0.08, z: 0, s: 1 },
+  { x: 3.9, y: -0.04, z: -0.4, s: 0.96 },
+  { x: 7.7, y: 0.14, z: -0.7, s: 0.92 },
+  { x: 11.4, y: -0.02, z: -0.35, s: 0.96 },
+  { x: 15.0, y: 0.72, z: -2.6, s: 0.65 },
+  { x: 18.0, y: -0.24, z: -1.8, s: 0.78 },
 ];
-const SPAN = 18.4;
+const SPAN = 21.4;
 const PANE = { w: 2.7, h: 3.5, d: 0.3, rim: 0.2, round: 0.16 };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -235,7 +235,7 @@ function drawMemberCardCanvas(
   ctx.fillText(member.name, 28, H - 64, W - 56);
 
   // Member Position
-  ctx.font = '500 20px "Inter Tight", Arial, sans-serif';
+  ctx.font = '500 19px "Inter Tight", Arial, sans-serif';
   ctx.fillStyle = isExco ? "#FFB65C" : "#C4BED6";
   ctx.fillText(member.position, 28, H - 30, W - 56);
 }
