@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+.DS_Store
+*.log
+npm-debug.log*
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+left.mp4
+right.mp4
+left_nobg.mov
+right_nobg.mov
+left_nobg.webm
+right_nobg.webm
