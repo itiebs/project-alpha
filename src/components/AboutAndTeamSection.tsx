@@ -1,51 +1,32 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import AnimatedWords from "@/components/AnimatedText";
+import { TEAM_ROSTER } from "@/data/team";
+
+const HangingGlassGallery = dynamic(
+  () => import("@/components/HangingGlassGallery"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex h-[680px] w-full items-center justify-center bg-[#04030A] text-[14px] text-[#8E88A6]">
+        Loading 3D Team Gallery...
+      </div>
+    ),
+  }
+);
 
 interface AboutAndTeamSectionProps {
   onOpenRegister: () => void;
 }
 
-const LEADERS = [
-  {
-    name: "Nemika Aluthgedara",
-    role: "Chairperson, IEEE EMBS of IIT",
-    email: "nemika.20250174@iit.ac.lk",
-  },
-  {
-    name: "Naduni Samarawickrama",
-    role: "Project Co-Chairperson, Project Alpha",
-    email: "naduni.20250538@iit.ac.lk",
-  },
-  {
-    name: "Nethum Liyanage",
-    role: "Project Co-Chairperson, Project Alpha",
-    email: "nethum.20250172@iit.ac.lk",
-  },
-];
-
-const CREW_DIVISIONS = [
-  { name: "Logistics Team", scope: "Event setup, coordination, and smooth execution." },
-  { name: "Industry Outreach Team", scope: "Company communication and partnerships." },
-  { name: "Delegate Handling Team", scope: "Participant engagement and onboarding." },
-  { name: "PR & Secretarial Team", scope: "Content writing and communications." },
-  { name: "Publicity & Visuals Team", scope: "Video editing and event promotion." },
-  { name: "Design Team", scope: "Posters, graphics, and creative assets." },
-  { name: "Web & Technical Team", scope: "QR systems, platform, and technical support." },
-];
-
 export default function AboutAndTeamSection({ onOpenRegister }: AboutAndTeamSectionProps) {
   return (
     <div className="relative w-full overflow-hidden bg-[#04030A]">
-      {/* Cosmic Aurora Glow between EMBS & Team */}
+      {/* Cosmic Aurora Glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-24 -right-32 h-[520px] w-[520px] rounded-full bg-[#A44DFF]/15"
-        style={{ filter: "blur(120px)" }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-24 -left-32 h-[480px] w-[480px] rounded-full bg-[#EE2E98]/12"
         style={{ filter: "blur(120px)" }}
       />
 
@@ -60,6 +41,7 @@ export default function AboutAndTeamSection({ onOpenRegister }: AboutAndTeamSect
             <img
               src="/logos/ieee-embs-white.png"
               alt="IEEE EMBS Student Branch Chapter of IIT"
+              loading="lazy"
               className="h-10 w-auto object-contain opacity-95"
             />
             <AnimatedWords
@@ -90,52 +72,9 @@ export default function AboutAndTeamSection({ onOpenRegister }: AboutAndTeamSect
         </div>
       </section>
 
-      {/* The Organizing Team */}
-      <section
-        id="team"
-        className="relative z-10 mx-auto max-w-[1280px] border-t border-[#A44DFF]/20 px-5 py-24 md:px-8 md:py-28"
-        aria-label="The Team"
-      >
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <AnimatedWords
-            as="h2"
-            text="THE ORGANIZING TEAM"
-            highlightWords={["ORGANIZING", "TEAM"]}
-            className="sub-display-headline"
-          />
-          <p className="small-copy max-w-[46ch]">
-            Led by the Project Alpha committee at IEEE EMBS Student Branch Chapter of IIT.
-          </p>
-        </div>
-
-        {/* Chairpersons & Co-Chairpersons */}
-        <div className="mt-12 grid grid-cols-1 divide-y divide-[#A44DFF]/20 border-t border-b border-[#A44DFF]/20 md:grid-cols-3 md:divide-x md:divide-y-0">
-          {LEADERS.map((person) => (
-            <div key={person.email} className="py-7 md:px-7 md:first:pl-0 md:last:pr-0">
-              <div className="text-[14px] text-[#3AE8FF]">{person.role}</div>
-              <div className="mt-1.5 text-[18px] font-medium text-[#E8E6F4]">{person.name}</div>
-              <a
-                href={`mailto:${person.email}`}
-                className="mt-2 inline-block text-[14px] text-[#C4BED6] transition-colors duration-200 hover:text-[#EE2E98]"
-              >
-                {person.email}
-              </a>
-            </div>
-          ))}
-        </div>
-
-        {/* Volunteer Crew Divisions */}
-        <div className="mt-14">
-          <h3 className="text-[18px] font-medium text-[#E8E6F4]">Volunteer Crew Divisions</h3>
-          <div className="mt-6 grid grid-cols-1 divide-y divide-[#A44DFF]/15 border-t border-b border-[#A44DFF]/15 sm:grid-cols-2 lg:grid-cols-3">
-            {CREW_DIVISIONS.map((unit) => (
-              <div key={unit.name} className="py-5 sm:pr-6">
-                <div className="text-[16px] font-medium text-[#E8E6F4]">{unit.name}</div>
-                <p className="mt-1 text-[14px] text-[#8E88A6]">{unit.scope}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+      {/* Interactive 3D Hanging Glass Team Gallery (7 EXCO + 8 Normal Committee) */}
+      <section id="team" className="relative z-10 w-full border-t border-[#A44DFF]/20" aria-label="The Organizing Team">
+        <HangingGlassGallery members={TEAM_ROSTER} />
       </section>
     </div>
   );

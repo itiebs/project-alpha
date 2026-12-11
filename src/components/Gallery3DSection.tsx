@@ -278,7 +278,7 @@ export default function Gallery3DSection({ onOpenRegister }: Gallery3DSectionPro
                 </div>
 
                 <div className="flex items-center justify-between text-[11px] text-[#C4BED6]">
-                  <span>projectalpha.embs.iit.lk</span>
+                  <span>projectalpha.embsiit.lk</span>
                   <span className="text-[#3AE8FF]">Scan to Unlock</span>
                 </div>
               </div>

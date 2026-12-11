@@ -1,15 +1,18 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState } from "react";
-import AboutAndTeamSection from "@/components/AboutAndTeamSection";
-import Footer from "@/components/Footer";
-import Gallery3DSection from "@/components/Gallery3DSection";
 import HeroSection from "@/components/HeroSection";
 import Navbar from "@/components/Navbar";
-import RegisterModal from "@/components/RegisterModal";
-import StatementSection from "@/components/StatementSection";
-import TermsModal from "@/components/TermsModal";
-import TrailMapSection from "@/components/TrailMapSection";
+import Preloader from "@/components/Preloader";
+
+const StatementSection = dynamic(() => import("@/components/StatementSection"));
+const TrailMapSection = dynamic(() => import("@/components/TrailMapSection"));
+const Gallery3DSection = dynamic(() => import("@/components/Gallery3DSection"));
+const AboutAndTeamSection = dynamic(() => import("@/components/AboutAndTeamSection"));
+const Footer = dynamic(() => import("@/components/Footer"), { ssr: false });
+const RegisterModal = dynamic(() => import("@/components/RegisterModal"), { ssr: false });
+const TermsModal = dynamic(() => import("@/components/TermsModal"), { ssr: false });
 
 export default function LandingPage() {
   const [registerOpen, setRegisterOpen] = useState(false);
@@ -17,6 +20,7 @@ export default function LandingPage() {
 
   return (
     <div className="relative min-h-screen w-full bg-[#04030A] text-[#E8E6F4]">
+      <Preloader />
       <Navbar onOpenRegister={() => setRegisterOpen(true)} />
 
       <main>
@@ -32,8 +36,10 @@ export default function LandingPage() {
         onOpenTerms={() => setTermsOpen(true)}
       />
 
-      <RegisterModal open={registerOpen} onClose={() => setRegisterOpen(false)} />
-      <TermsModal open={termsOpen} onClose={() => setTermsOpen(false)} />
+      {registerOpen && (
+        <RegisterModal open={registerOpen} onClose={() => setRegisterOpen(false)} />
+      )}
+      {termsOpen && <TermsModal open={termsOpen} onClose={() => setTermsOpen(false)} />}
     </div>
   );
 }

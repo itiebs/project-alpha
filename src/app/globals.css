@@ -210,6 +210,41 @@ body {
   animation: wordPop 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* loadsv Clock Spinner */
+.lsv {
+  position: relative;
+  display: inline-block;
+  width: var(--lsv-size, 20px);
+  height: var(--lsv-size, 20px);
+  flex-shrink: 0;
+}
+
+.lsv > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes lsvClockSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.lsv-clock-minute {
+  transform-origin: 50% 50%;
+  animation: lsvClockSpin var(--_duration, 1000ms) linear infinite;
+  animation-play-state: var(--_play-state, running);
+}
+
+.lsv-clock-hour {
+  transform-origin: 50% 50%;
+  animation: lsvClockSpin calc(var(--_duration, 1000ms) * 12) linear infinite;
+  animation-play-state: var(--_play-state, running);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -220,7 +255,9 @@ body {
   .chip-drift-delayed,
   .galaxy-gradient-text,
   .galaxy-marquee-track,
-  .word-reveal-active {
+  .word-reveal-active,
+  .lsv-clock-minute,
+  .lsv-clock-hour {
     animation: none !important;
   }
 }

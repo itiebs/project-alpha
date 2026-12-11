@@ -56,8 +56,19 @@ export default function RegisterModal({ open, onClose }: RegisterModalProps) {
 
         <div className="mt-6 space-y-3 border-t border-b border-[#A44DFF]/20 py-5 text-[14px] text-[#C4BED6]">
           <div className="flex items-center justify-between">
+            <span className="text-[#8E88A6]">Official Portal</span>
+            <a
+              href="https://projectalpha.embsiit.lk/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#3AE8FF] hover:underline"
+            >
+              projectalpha.embsiit.lk
+            </a>
+          </div>
+          <div className="flex items-center justify-between">
             <span className="text-[#8E88A6]">Participant Status</span>
-            <span className="text-[#3AE8FF]">Coming Soon</span>
+            <span className="text-[#E8E6F4]">Coming Soon</span>
           </div>
           <div className="flex items-center justify-between">
             <span className="text-[#8E88A6]">Format</span>
