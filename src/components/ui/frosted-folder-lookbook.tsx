@@ -5,7 +5,7 @@ import * as React from "react"
 /* Frosted Folder Lookbook: a translucent cosmic acrylic document folder on a dark table.
    It turns toward the pointer, a sheen crosses the frosted cover and the clips catch the light.
    Hovering lifts the prints inside. Opening it pulls the binder clip off, swings the cover round
-   its spine until it lands, and slides the prints out over the table; closing puts it all back. */
+   its spine until it lands, and slides all sheets out over the table; closing puts it all back. */
 
 export type FolderSheet = {
   /** Portrait photo, about 3:4. */
@@ -27,10 +27,13 @@ export type FrostedFolderLookbookProps = {
   footer?: string
   /** Liquid chrome wordmark at the bottom-right of the cover. Keep it short. */
   wordmark?: string
-  /** The sheets inside; the first four are used. */
+  /** The sheets inside (supports 4 or more sheets in multi-row grid). */
   sheets?: FolderSheet[]
+  /** Optional bottom hint button label; pass empty string "" to hide the button. */
   openLabel?: string
   closeLabel?: string
+  /** Hide the side index tab on the folder back. */
+  showTab?: boolean
   /** Plastic colour. */
   tint?: string
   /** Sheet paper colour. */
@@ -57,8 +60,7 @@ const DEFAULT_SHEETS: FolderSheet[] = [
 // #region geometry
 const ASPECT = 0.75
 const SPINE = 0.07
-const HINT_H = 26
-const PRINT_RATIO = 1.36
+const PRINT_RATIO = 1.38
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)
 
 const PAPER = [
@@ -72,37 +74,44 @@ const STACK = [
   { dx: 0.025, r: 1.4 },
   { dx: -0.01, r: -0.8 },
   { dx: 0.015, r: 0.6 },
+  { dx: -0.018, r: -1.5 },
+  { dx: 0.02, r: 1.1 },
+  { dx: -0.008, r: -0.6 },
+  { dx: 0.012, r: 0.8 },
 ]
-const SPREAD_R = [-3, 1.6, -1.4, 2.8]
+const SPREAD_R = [-2.6, 1.4, -1.2, 2.2, -1.8, 1.6, -1.0, 2.0]
 
-function layoutFor(W: number, H: number, n: number) {
-  const compact = W < 700
-  const g = compact ? 16 : W < 1100 ? 40 : 56
-  const vp = compact ? 18 : 28
-  const cy = (H - vp - HINT_H) / 2
+function layoutFor(W: number, H: number, n: number, hasHint: boolean) {
+  const hintH = hasHint ? 28 : 0
+  const compact = W < 540
+  const g = compact ? 14 : W < 860 ? 20 : 40
+  const vp = compact ? 16 : 24
+  const cy = (H - vp - hintH) / 2
   const areaH = cy * 2 - vp * 2
+
   const fh = Math.max(
-    120,
+    140,
     Math.round(
       compact
-        ? Math.min(areaH / 1.14, (W - g * 2) / 1.1 / ASPECT)
-        : Math.min(areaH / 1.24, H * 0.68, (W / 2 - g) / 1.23 / ASPECT),
+        ? Math.min(areaH / 1.25, (W - g * 2) / 1.1 / ASPECT)
+        : Math.min(areaH / 1.18, H * 0.56, (W - g * 2) / 1.85 / ASPECT),
     ),
   )
   const fw = Math.round(fh * ASPECT)
   const closed = { x: W / 2 - fw / 2, y: cy - fh / 2 }
-  const cols = compact ? 2 : Math.max(1, n)
+
+  // Multi-row grid when > 4 sheets pop out so every card gets roomy proportions
+  const cols = compact ? 2 : n <= 4 ? Math.max(1, n) : n <= 6 ? 3 : 4
   const rows = Math.ceil(Math.max(1, n) / cols)
-  const gap = Math.max(12, Math.round(fw * 0.06))
-  const turn = Math.sin(((compact ? 1.5 : 3) * Math.PI) / 180) * (PRINT_RATIO / 2)
-  const pw = Math.floor(
-    Math.min(
-      (W - g * 2 - gap * (cols - 1)) / (cols + turn * 2),
-      fw * 0.68,
-      compact ? (fh * 1.1 - gap * (rows - 1)) / rows / PRINT_RATIO : fw,
-    ),
-  )
+  const gap = Math.max(10, Math.round(compact ? 10 : Math.min(18, W * 0.018)))
+  const turn = Math.sin(((compact ? 1.4 : 2.6) * Math.PI) / 180) * (PRINT_RATIO / 2)
+
+  const maxWFromWidth = (W - g * 2 - gap * (cols - 1)) / (cols + turn * 2)
+  const maxWFromHeight = (H - vp * 2 - hintH - gap * (rows - 1)) / rows / PRINT_RATIO
+  const maxWFromFolder = rows > 1 ? fh * 0.56 : fw * 0.72
+  const pw = Math.max(96, Math.floor(Math.min(maxWFromWidth, maxWFromHeight, maxWFromFolder)))
   const ph = Math.round(pw * PRINT_RATIO)
+
   const cards = []
   for (let i = 0; i < n; i++) {
     const c = i % cols
@@ -111,18 +120,20 @@ function layoutFor(W: number, H: number, n: number) {
     cards.push({
       x: W / 2 + (c - (inRow - 1) / 2) * (pw + gap),
       y: cy + (r - (rows - 1) / 2) * (ph + gap),
-      r: compact ? SPREAD_R[i % 4] * 0.5 : SPREAD_R[i % 4],
+      r: compact ? SPREAD_R[i % SPREAD_R.length] * 0.45 : SPREAD_R[i % SPREAD_R.length],
     })
   }
+
   const bcW = fw * (compact ? 0.24 : 0.27)
   const jaw = { x: closed.x + fw - (bcW * 8) / 120, y: closed.y + fh * 0.415 }
-  const hintTop = H - vp - HINT_H
+  const hintTop = H - vp - hintH
   const rest = compact
-    ? { x: W / 2 + fw * 0.3, y: closed.y + fh + (hintTop - closed.y - fh) * 0.52, r: -16 }
-    : { x: jaw.x + fw * 0.43 + bcW * 0.92, y: closed.y + fh * 0.97, r: 18 }
+    ? { x: W / 2 + fw * 0.3, y: Math.min(hintTop - 16, closed.y + fh + 24), r: -16 }
+    : { x: Math.min(W - bcW * 0.65, jaw.x + fw * 0.42 + bcW * 0.8), y: Math.min(H - 36, closed.y + fh * 0.98), r: 18 }
   const via = compact
-    ? { x: jaw.x + bcW * 0.55, y: jaw.y + (rest.y - jaw.y) * 0.35 }
-    : { x: jaw.x + (rest.x - jaw.x) * 0.85, y: jaw.y }
+    ? { x: jaw.x + bcW * 0.5, y: jaw.y + (rest.y - jaw.y) * 0.35 }
+    : { x: jaw.x + (rest.x - jaw.x) * 0.82, y: jaw.y }
+
   return { W, H, compact, g, vp, cy, fw, fh, closed, pw, ph, gap, cards, n, bcW, jaw, rest, via }
 }
 
@@ -158,13 +169,13 @@ function step(S: Motion, open: boolean, ms: number) {
     for (let i = 0; i < n; i++) {
       const p = S.prints[i]
       const to = open
-        ? (S.cover > 0.56 && (i === n - 1 || S.prints[i + 1] > 0.2)) || p > 0.02
+        ? (S.cover > 0.56 && (i === n - 1 || S.prints[i + 1] > 0.24)) || p > 0.02
           ? 1
           : 0
         : i === 0 || S.prints[i - 1] < 0.8 || p < 0.98
           ? 0
           : 1
-      S.vp[i] += ((to - p) * 90 - S.vp[i] * 15.5) * dt
+      S.vp[i] += ((to - p) * 98 - S.vp[i] * 16) * dt
       S.prints[i] = p + S.vp[i] * dt
     }
   }
@@ -190,11 +201,16 @@ function pose(L: Layout, S: Motion, lift: number) {
   const by = L.closed.y
   const prints = []
   for (let i = 0; i < L.n; i++) {
-    const k = STACK[i % 4]
+    const k = STACK[i % STACK.length]
     const p = S.prints[i]
     const pc = clamp01(p)
+    const stackLayer = i % 5
     const hx = bx + L.fw * (0.535 + k.dx)
-    const hy = by + L.fh * (0.04 + i * 0.012) + L.ph / 2 - lift * (1 - clamp01(S.cover * 6)) * (0.06 + 0.012 * i) * L.fh
+    const hy =
+      by +
+      L.fh * (0.04 + stackLayer * 0.01) +
+      L.ph / 2 -
+      lift * (1 - clamp01(S.cover * 6)) * (0.055 + 0.01 * stackLayer) * L.fh
     const c = L.cards[i]
     const swing = Math.max(-5, Math.min(5, S.vp[i] * 1.5)) * (c.x < hx ? 1 : -1)
     prints.push({
@@ -222,11 +238,10 @@ function pose(L: Layout, S: Motion, lift: number) {
 const NOISE =
   "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>\")"
 
-/* Restyled for Project Alpha dark-cosmos theme (#04030A / #0B0718 obsidian + --ffl-tint cosmic glow) */
 const CSS =
   ".ffl-root{position:relative;overflow:hidden;width:100%;background:var(--ffl-bg);color:#E8E6F4;font-family:var(--font-sans,ui-sans-serif,system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif);-webkit-font-smoothing:antialiased;isolation:isolate}" +
   ".ffl-root img{max-width:none}" +
-  ".ffl-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(52% 46% at 50% 47%,color-mix(in srgb,var(--ffl-tint) 22%,transparent),transparent 72%)}" +
+  ".ffl-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(56% 48% at 50% 48%,color-mix(in srgb,var(--ffl-tint) 18%,transparent),transparent 74%)}" +
   ".ffl-rig{position:absolute;inset:0;perspective:1900px}" +
   ".ffl-shell{position:absolute;left:0;top:0;perspective:2600px;cursor:pointer;-webkit-tap-highlight-color:transparent}" +
   ".ffl-back{position:absolute;inset:0;z-index:1;border-radius:3px 11px 11px 3px;background:linear-gradient(180deg,color-mix(in srgb,var(--ffl-tint) 38%,#080518),#0c0720 34%,#070414 70%,color-mix(in srgb,var(--ffl-tint) 42%,#080518));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ffl-tint) 48%,transparent),0 40px 80px -28px rgba(0,0,0,.86)}" +
@@ -234,13 +249,13 @@ const CSS =
   ".ffl-paper{position:absolute;z-index:1;border-radius:2px;background:linear-gradient(180deg,#ebe7f5,#d9d2ea);box-shadow:0 0 0 1px rgba(15,10,36,.16),0 6px 16px -8px rgba(0,0,0,.55)}" +
   ".ffl-ruled:after{content:'';position:absolute;inset:9% 11% 12%;background:repeating-linear-gradient(180deg,transparent 0 3.2%,rgba(44,32,82,.11) 3.2% 3.5%)}" +
   ".ffl-sheet{position:absolute;left:0;top:0;z-index:2}" +
-  ".ffl-in{position:absolute;inset:0;display:flex;flex-direction:column;padding:var(--ffl-m);background:var(--ffl-paper);border-radius:3px;box-shadow:0 0 0 1px rgba(164,77,255,.22),0 14px 28px -10px rgba(0,0,0,.68);transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s}" +
+  ".ffl-in{position:absolute;inset:0;display:flex;flex-direction:column;padding:var(--ffl-m);background:var(--ffl-paper);border-radius:3px;box-shadow:0 0 0 1px rgba(164,77,255,.24),0 14px 30px -10px rgba(0,0,0,.72);transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s}" +
   ".ffl-photo{position:relative;flex:1 1 0;min-height:0;overflow:hidden;border-radius:2px;background:#0b0718}" +
   ".ffl-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block}" +
-  ".ffl-cap{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:4px;row-gap:2px;align-items:baseline;padding-top:var(--ffl-m);color:#0b0718;font-size:var(--ffl-c);line-height:1.22}" +
-  ".ffl-name{font-weight:600;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
-  ".ffl-code{font-size:.66em;letter-spacing:.1em;text-transform:uppercase;color:#625587;white-space:nowrap}" +
-  ".ffl-det{grid-column:1 / -1;font-size:.82em;color:#554877;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+  ".ffl-cap{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:4px;row-gap:2px;align-items:baseline;padding-top:var(--ffl-m);color:#0b0718;font-size:var(--ffl-c);line-height:1.18}" +
+  ".ffl-name{font-weight:600;letter-spacing:-.015em;white-space:normal;overflow-wrap:anywhere}" +
+  ".ffl-code{font-size:.64em;letter-spacing:.08em;text-transform:uppercase;color:#625587;white-space:nowrap}" +
+  ".ffl-det{grid-column:1 / -1;font-size:.80em;color:#554877;white-space:normal;line-height:1.2}" +
   ".ffl-open .ffl-sheet:hover .ffl-in{transform:translateY(-8px);box-shadow:0 0 0 1px color-mix(in srgb,var(--ffl-tint) 65%,#fff),0 26px 44px -14px rgba(0,0,0,.78)}" +
   ".ffl-cover{position:absolute;z-index:3;top:0;bottom:0;right:0;border-radius:2px 11px 11px 2px;" +
   "background:linear-gradient(90deg,color-mix(in srgb,var(--ffl-tint) 32%,transparent),transparent 9%,transparent 93%,color-mix(in srgb,var(--ffl-tint) 28%,transparent))," +
@@ -273,19 +288,21 @@ export function FrostedFolderLookbook({
   footer = "Handle with care",
   wordmark = "Folio",
   sheets = DEFAULT_SHEETS,
-  openLabel = "Open file",
-  closeLabel = "Close file",
+  openLabel = "",
+  closeLabel = "",
+  showTab = false,
   tint = "#A44DFF",
   paper = "#F4F1FA",
-  background = "#04030A",
+  background = "transparent",
   open: controlledOpen,
   defaultOpen = false,
   onOpenChange,
   height = "100svh",
   className,
 }: FrostedFolderLookbookProps) {
-  const list = React.useMemo(() => sheets.slice(0, 4), [sheets])
+  const list = React.useMemo(() => sheets, [sheets])
   const n = list.length
+  const hasHint = Boolean(openLabel || closeLabel)
   const uid = React.useId().replace(/[^a-zA-Z0-9]/g, "")
   const initialOpen = controlledOpen ?? defaultOpen
   const [uncontrolledOpen, setUncontrolledOpen] = React.useState(initialOpen)
@@ -339,7 +356,7 @@ export function FrostedFolderLookbook({
       const el = sheetRefs.current[i]
       if (!el) continue
       const q = P.prints[i]
-      const deep = (1 - Math.max(0, Math.min(1, q.p))) * lay.fw * 0.007 * (1 + i * 0.2)
+      const deep = (1 - Math.max(0, Math.min(1, q.p))) * lay.fw * 0.007 * (1 + (i % 4) * 0.2)
       el.style.transform =
         "translate3d(" + (q.x - lay.pw / 2 - P.bx - s.tx * deep).toFixed(2) + "px," + (q.y - lay.ph / 2 - P.by - s.ty * deep).toFixed(2) + "px,0) rotate(" + q.r.toFixed(3) + "deg)"
       el.style.zIndex = P.front ? "2" : "6"
@@ -408,7 +425,7 @@ export function FrostedFolderLookbook({
     const ro = new ResizeObserver((entries) => {
       const r = entries[0].contentRect
       if (r.width < 10 || r.height < 10) return
-      const lay = layoutFor(r.width, r.height, n)
+      const lay = layoutFor(r.width, r.height, n, hasHint)
       m.current.L = lay
       if (m.current.S.prints.length !== n) m.current.S = restState(n, m.current.open)
       setL(lay)
@@ -420,7 +437,7 @@ export function FrostedFolderLookbook({
       cancelAnimationFrame(m.current.raf)
       m.current.raf = 0
     }
-  }, [n, kick])
+  }, [n, hasHint, kick])
 
   React.useLayoutEffect(() => {
     paint()
@@ -479,8 +496,8 @@ export function FrostedFolderLookbook({
     "--ffl-paper": paper,
     "--ffl-t": (L ? Math.max(11, Math.min(19, fw * 0.031)) : 12).toFixed(2) + "px",
     "--ffl-s": (L ? Math.max(7, Math.min(10.5, fw * 0.0165)) : 8).toFixed(2) + "px",
-    "--ffl-c": (L ? Math.max(8.4, Math.min(12.2, pw * 0.05)) : 11).toFixed(2) + "px",
-    "--ffl-m": (L ? Math.max(6, Math.round(pw * 0.048)) : 8) + "px",
+    "--ffl-c": (L ? Math.max(8.2, Math.min(11.6, pw * 0.058)) : 10).toFixed(2) + "px",
+    "--ffl-m": (L ? Math.max(5, Math.round(pw * 0.044)) : 6) + "px",
     "--ffl-lx": "50%",
     "--ffl-ly": "38%",
     "--ffl-fl": "0",
@@ -508,7 +525,7 @@ export function FrostedFolderLookbook({
           onPointerLeave={onHover(0)}
         >
           <div className="ffl-back" aria-hidden="true" />
-          {L && !L.compact ? <div className="ffl-tab" aria-hidden="true" /> : null}
+          {showTab && L && !L.compact ? <div className="ffl-tab" aria-hidden="true" /> : null}
           {PAPER.map((k, i) => (
             <div
               key={i}
@@ -665,10 +682,12 @@ export function FrostedFolderLookbook({
           </svg>
         </div>
       </div>
-      <button type="button" className="ffl-hint" style={{ bottom: L ? L.vp : 18, height: HINT_H }} aria-expanded={open} onClick={() => toggle()}>
-        <i aria-hidden="true" />
-        {open ? closeLabel : openLabel}
-      </button>
+      {hasHint ? (
+        <button type="button" className="ffl-hint" style={{ bottom: L ? L.vp : 18, height: 28 }} aria-expanded={open} onClick={() => toggle()}>
+          <i aria-hidden="true" />
+          {open ? closeLabel : openLabel}
+        </button>
+      ) : null}
     </div>
   )
 }
