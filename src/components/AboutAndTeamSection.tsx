@@ -2,15 +2,14 @@
 
 import dynamic from "next/dynamic";
 import AnimatedWords from "@/components/AnimatedText";
-import { TEAM_ROSTER } from "@/data/team";
 
-const HangingGlassGallery = dynamic(
-  () => import("@/components/HangingGlassGallery"),
+const TeamFoldersSection = dynamic(
+  () => import("@/components/TeamFoldersSection"),
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-[680px] w-full items-center justify-center bg-[#04030A] text-[14px] text-[#8E88A6]">
-        Loading 3D Team Gallery...
+      <div className="flex h-[580px] w-full items-center justify-center bg-[#04030A] text-[14px] text-[#8E88A6]">
+        Loading Team Dossiers...
       </div>
     ),
   }
@@ -72,10 +71,8 @@ export default function AboutAndTeamSection({ onOpenRegister }: AboutAndTeamSect
         </div>
       </section>
 
-      {/* Interactive 3D Hanging Glass Team Gallery (7 EXCO + 8 Normal Committee) */}
-      <section id="team" className="relative z-10 w-full border-t border-[#A44DFF]/20" aria-label="The Organizing Team">
-        <HangingGlassGallery members={TEAM_ROSTER} />
-      </section>
+      {/* Interactive Frosted Folder Team Dossiers (EXCO & Vice Chairs) */}
+      <TeamFoldersSection />
     </div>
   );
 }
