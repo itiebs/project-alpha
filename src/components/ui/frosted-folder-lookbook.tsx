@@ -82,34 +82,35 @@ const STACK = [
 const SPREAD_R = [-2.6, 1.4, -1.2, 2.2, -1.8, 1.6, -1.0, 2.0]
 
 function layoutFor(W: number, H: number, n: number, hasHint: boolean) {
-  const hintH = hasHint ? 28 : 0
+  const hintH = hasHint ? 44 : 0
   const compact = W < 540
-  const g = compact ? 14 : W < 860 ? 20 : 40
+  const g = compact ? 14 : W < 860 ? 22 : 40
   const vp = compact ? 16 : 24
   const cy = (H - vp - hintH) / 2
   const areaH = cy * 2 - vp * 2
 
+  // Bigger translucent book spread framing smaller cards cleanly inside
   const fh = Math.max(
-    140,
+    160,
     Math.round(
       compact
-        ? Math.min(areaH / 1.25, (W - g * 2) / 1.1 / ASPECT)
-        : Math.min(areaH / 1.18, H * 0.56, (W - g * 2) / 1.85 / ASPECT),
+        ? Math.min(areaH / 1.12, (W - g * 2) / 1.06 / ASPECT)
+        : Math.min(areaH / 1.04, H * 0.74, (W - g * 2) / 1.56 / ASPECT),
     ),
   )
   const fw = Math.round(fh * ASPECT)
   const closed = { x: W / 2 - fw / 2, y: cy - fh / 2 }
 
-  // Multi-row grid when > 4 sheets pop out so every card gets roomy proportions
+  // Multi-row grid when > 4 sheets pop out; cards sized neatly smaller than the open folder
   const cols = compact ? 2 : n <= 4 ? Math.max(1, n) : n <= 6 ? 3 : 4
   const rows = Math.ceil(Math.max(1, n) / cols)
-  const gap = Math.max(10, Math.round(compact ? 10 : Math.min(18, W * 0.018)))
+  const gap = Math.max(10, Math.round(compact ? 10 : Math.min(16, W * 0.016)))
   const turn = Math.sin(((compact ? 1.4 : 2.6) * Math.PI) / 180) * (PRINT_RATIO / 2)
 
   const maxWFromWidth = (W - g * 2 - gap * (cols - 1)) / (cols + turn * 2)
   const maxWFromHeight = (H - vp * 2 - hintH - gap * (rows - 1)) / rows / PRINT_RATIO
-  const maxWFromFolder = rows > 1 ? fh * 0.56 : fw * 0.72
-  const pw = Math.max(96, Math.floor(Math.min(maxWFromWidth, maxWFromHeight, maxWFromFolder)))
+  const maxWFromFolder = rows > 1 ? fh * 0.285 : fw * 0.54
+  const pw = Math.max(92, Math.floor(Math.min(maxWFromWidth, maxWFromHeight, maxWFromFolder)))
   const ph = Math.round(pw * PRINT_RATIO)
 
   const cards = []
@@ -273,8 +274,10 @@ const CSS =
   ".ffl-spine{position:absolute;z-index:4;left:0;top:0;bottom:0;border-radius:3px 0 0 3px;pointer-events:none;background:linear-gradient(90deg,rgba(246,242,255,.92),rgba(205,190,245,.62) 30%,rgba(240,235,255,.76) 34%,rgba(174,154,230,.52) 63%,rgba(236,228,255,.64) 67%,rgba(148,120,218,.38));box-shadow:inset 1px 0 0 rgba(255,255,255,.8),-10px 0 26px -12px color-mix(in srgb,var(--ffl-tint) 55%,transparent)}" +
   ".ffl-pclip{position:absolute;left:5.6%;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}" +
   ".ffl-bclip{position:absolute;z-index:9;left:0;top:0;overflow:visible;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.55))}" +
-  ".ffl-hint{position:absolute;left:0;right:0;margin:0 auto;width:max-content;display:flex;align-items:center;gap:.8em;padding:0 16px;border:1px solid color-mix(in srgb,var(--ffl-tint) 35%,transparent);background:rgba(11,7,24,.72);backdrop-filter:blur(8px);cursor:pointer;color:rgba(232,230,244,.78);font:inherit;font-size:10px;line-height:1;letter-spacing:.26em;text-transform:uppercase;border-radius:999px;transition:color .25s,border-color .25s}" +
-  ".ffl-hint:hover{color:#ffffff;border-color:color-mix(in srgb,var(--ffl-tint) 72%,#fff)}" +
+  ".ffl-open{cursor:pointer}" +
+  ".ffl-open .ffl-in{cursor:default}" +
+  ".ffl-hint{position:absolute;z-index:12;left:0;right:0;margin:0 auto;width:max-content;display:flex;align-items:center;gap:.8em;padding:0 18px;border:1px solid color-mix(in srgb,var(--ffl-tint) 42%,transparent);background:rgba(11,7,24,.84);backdrop-filter:blur(10px);cursor:pointer;color:rgba(232,230,244,.86);font:inherit;font-size:11px;font-weight:500;line-height:1;letter-spacing:.22em;text-transform:uppercase;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.55);transition:color .25s,border-color .25s,transform .2s}" +
+  ".ffl-hint:hover{color:#ffffff;border-color:color-mix(in srgb,var(--ffl-tint) 82%,#fff);transform:translateY(-1px)}" +
   ".ffl-hint:focus-visible{outline:1px solid color-mix(in srgb,var(--ffl-tint) 80%,#fff);outline-offset:2px}" +
   ".ffl-hint i{display:block;width:5px;height:5px;border-radius:50%;background:var(--ffl-tint);box-shadow:0 0 10px var(--ffl-tint)}" +
   "@media (prefers-reduced-motion:reduce){.ffl-in,.ffl-hint{transition:none}.ffl-open .ffl-sheet:hover .ffl-in{transform:none}}"
@@ -512,6 +515,9 @@ export function FrostedFolderLookbook({
       style={{ ...vars, height, minHeight: height }}
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
+      onClick={() => {
+        if (m.current.open) toggle(false)
+      }}
     >
       <style dangerouslySetInnerHTML={{ __html: STYLE }} />
       <div className="ffl-glow" aria-hidden="true" />
@@ -520,7 +526,10 @@ export function FrostedFolderLookbook({
           ref={shellRef}
           className="ffl-shell"
           style={{ width: fw, height: fh }}
-          onClick={() => toggle()}
+          onClick={(e) => {
+            e.stopPropagation()
+            toggle()
+          }}
           onPointerEnter={onHover(1)}
           onPointerLeave={onHover(0)}
         >
@@ -683,7 +692,16 @@ export function FrostedFolderLookbook({
         </div>
       </div>
       {hasHint ? (
-        <button type="button" className="ffl-hint" style={{ bottom: L ? L.vp : 18, height: 28 }} aria-expanded={open} onClick={() => toggle()}>
+        <button
+          type="button"
+          className="ffl-hint"
+          style={{ bottom: L ? Math.max(14, L.vp * 0.65) : 14, height: 32 }}
+          aria-expanded={open}
+          onClick={(e) => {
+            e.stopPropagation()
+            toggle()
+          }}
+        >
           <i aria-hidden="true" />
           {open ? closeLabel : openLabel}
         </button>

@@ -7,7 +7,7 @@ import {
   type FolderSheet,
 } from "@/components/ui/frosted-folder-lookbook";
 
-// Project EXCO Dossier (7 cards: Chairperson, Secretary + Oversight, 2 Project Chairs, 2 Secretaries, Treasurer)
+// Project EXCO Dossier (6 executive members: Chairperson, IEEE Secretary + Oversight, 2 Project Chairs, Co-Secretary, Treasurer)
 const EXCO_SHEETS: FolderSheet[] = [
   {
     image: "/team/nemika.webp",
@@ -38,36 +38,36 @@ const EXCO_SHEETS: FolderSheet[] = [
     detail: "Project Chair · Project Alpha",
   },
   {
-    image: "/team/slot-asst-sec.webp",
-    alt: "Secretary I, IEEE EMBS Project Alpha",
+    image: "/team/vinoshi.webp",
+    alt: "Vinoshi Gunawardhana, Co-Secretary of IEEE EMBS IIT",
     code: "EXCO 05",
-    title: "Secretary I",
-    detail: "Secretariat · IEEE EMBS IIT",
+    title: "Vinoshi Gunawardhana",
+    detail: "Co-Secretary",
   },
   {
-    image: "/team/slot-vice-chair.webp",
-    alt: "Secretary II, IEEE EMBS Project Alpha",
+    image: "/team/erani.webp",
+    alt: "Erani Chamathsara, Treasurer of IEEE EMBS IIT",
     code: "EXCO 06",
-    title: "Secretary II",
-    detail: "Secretariat · Project Alpha",
-  },
-  {
-    image: "/team/slot-treasurer.webp",
-    alt: "Treasurer, IEEE EMBS of IIT",
-    code: "EXCO 07",
-    title: "Treasurer",
-    detail: "Finance & Treasury · IEEE EMBS IIT",
+    title: "Erani Chamathsara",
+    detail: "Treasurer",
   },
 ];
 
-// Vice Chairs & Core Committee Dossier (6 cards: Vice Chair + Core Operations Leads)
+// Vice Chairs & Core Committee Dossier (6 sheets: 2 Vice Chairs of Logistics + Core Committee Leads)
 const VICE_CHAIRS_SHEETS: FolderSheet[] = [
   {
-    image: "/team/slot-vice-chair.webp",
-    alt: "Vice Chairperson, IEEE EMBS of IIT",
+    image: "/team/pulsitha.webp",
+    alt: "Pulsitha Thisan, Vice Chair of Logistics",
     code: "VICE 01",
-    title: "Vice Chairperson",
-    detail: "IEEE EMBS Student Branch · IIT",
+    title: "Pulsitha Thisan",
+    detail: "Vice Chair of Logistics",
+  },
+  {
+    image: "/team/sahan.webp",
+    alt: "Sahan Sampath Senadheera, Vice Chair of Logistics",
+    code: "VICE 02",
+    title: "Sahan Sampath Senadheera",
+    detail: "Vice Chair of Logistics",
   },
   {
     image: "/team/slot-oc.webp",
@@ -78,29 +78,22 @@ const VICE_CHAIRS_SHEETS: FolderSheet[] = [
   },
   {
     image: "/team/slot-asst-sec.webp",
-    alt: "Logistics and Operations Lead",
-    code: "COM 02",
-    title: "Logistics Lead",
-    detail: "GP Square & Spencer Ops",
-  },
-  {
-    image: "/team/slot-treasurer.webp",
     alt: "Outreach and Delegate Lead",
-    code: "COM 03",
+    code: "COM 02",
     title: "Outreach & Delegates",
     detail: "Partnerships & Team Onboarding",
   },
   {
-    image: "/team/slot-oc.webp",
+    image: "/team/slot-treasurer.webp",
     alt: "PR, Editorial and Media Lead",
-    code: "COM 04",
+    code: "COM 03",
     title: "PR & Visuals Lead",
     detail: "Editorial, Reels & Campaign",
   },
   {
     image: "/team/slot-vice-chair.webp",
     alt: "Design and Route Architect Lead",
-    code: "COM 05",
+    code: "COM 04",
     title: "Design & Route Lead",
     detail: "Clues, Riddles & Brand Systems",
   },
@@ -112,7 +105,7 @@ export default function TeamFoldersSection() {
   const [viceOpen, setViceOpen] = useState(false);
   const hasAutoOpenedRef = useRef(false);
 
-  // Automatically pop both side-by-side folders open as soon as #team scrolls into view
+  // Automatically pop both side-by-side books open as soon as #team scrolls into view
   useEffect(() => {
     const el = stageRef.current;
     if (!el) return;
@@ -162,47 +155,47 @@ export default function TeamFoldersSection() {
           highlightWords={["ORGANIZING", "TEAM"]}
           className="sub-display-headline"
         />
-        <p className="mt-4 max-w-[54ch] text-[15px] leading-relaxed text-[#C4BED6]">
-          Project EXCO governance alongside the Vice Chairs and Core Committee leads orchestrating Project Alpha across IIT.
+        <p className="mt-4 max-w-[56ch] text-[15px] leading-relaxed text-[#C4BED6]">
+          Project EXCO leadership alongside the Vice Chairs of Logistics and Core Committee orchestrating Project Alpha across IIT. Click outside the cards or use Close Book to fold either dossier.
         </p>
       </div>
 
-      {/* Side-by-side open frosted dossiers directly in dark space (no binding box, no tab, no open button) */}
-      <div className="mx-auto mt-10 grid w-full max-w-[1640px] grid-cols-1 gap-4 px-2 sm:px-6 lg:grid-cols-2 lg:gap-6">
+      {/* Side-by-side bigger cosmic books with smaller fanned cards + Close Book button */}
+      <div className="mx-auto mt-8 grid w-full max-w-[1640px] grid-cols-1 gap-4 px-2 sm:px-6 lg:grid-cols-2 lg:gap-6">
         <FrostedFolderLookbook
           title="EXCO"
           subtitle="Project EXCO & Chairs"
           line="IEEE EMBS of IIT · 2027"
-          footer="7 Executive Leads"
+          footer="Executive Board"
           wordmark="EMBS"
           sheets={EXCO_SHEETS}
-          openLabel=""
-          closeLabel=""
+          openLabel="Open Book"
+          closeLabel="Close Book"
           showTab={false}
           tint="#A44DFF"
           paper="#F4F1FA"
           background="transparent"
           open={excoOpen}
           onOpenChange={setExcoOpen}
-          height="clamp(660px, 84svh, 820px)"
+          height="clamp(660px, 86svh, 820px)"
         />
 
         <FrostedFolderLookbook
           title="VICE CHAIRS"
-          subtitle="Vice Chairs & Committee"
+          subtitle="Logistics & Committee"
           line="Project Alpha · Operations"
-          footer="Committee Leads"
+          footer="Operations Leads"
           wordmark="ALPHA"
           sheets={VICE_CHAIRS_SHEETS}
-          openLabel=""
-          closeLabel=""
+          openLabel="Open Book"
+          closeLabel="Close Book"
           showTab={false}
           tint="#3AE8FF"
           paper="#F4F1FA"
           background="transparent"
           open={viceOpen}
           onOpenChange={setViceOpen}
-          height="clamp(660px, 84svh, 820px)"
+          height="clamp(660px, 86svh, 820px)"
         />
       </div>
     </section>
