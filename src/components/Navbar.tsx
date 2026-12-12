@@ -4,10 +4,8 @@ import { useEffect, useState } from "react";
 
 interface NavbarProps {
   onOpenRegister?: () => void;
+  onOpenVolunteer: () => void;
 }
-
-const VOLUNTEER_FORM_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLScuEvbnyc1jQTeydq2enTgCkqIxJTNX4Gxsz_e2qvYEa0IM4g/viewform";
 
 const NAV_LINKS = [
   { label: "About Project", href: "#statement" },
@@ -17,7 +15,7 @@ const NAV_LINKS = [
   { label: "The Team", href: "#team" },
 ];
 
-export default function Navbar({ onOpenRegister: _onOpenRegister }: NavbarProps) {
+export default function Navbar({ onOpenRegister: _onOpenRegister, onOpenVolunteer }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -67,16 +65,15 @@ export default function Navbar({ onOpenRegister: _onOpenRegister }: NavbarProps)
           ))}
         </nav>
 
-        {/* Right: Volunteer Now cosmic gradient CTA (Register Now hidden until launch) + Mobile toggle */}
+        {/* Right: Volunteer Now cosmic gradient CTA (opens Volunteer popup) + Mobile toggle */}
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          <a
-            href={VOLUNTEER_FORM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={onOpenVolunteer}
             className="inline-flex h-9 cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-gradient-to-r from-[#8E3BFF] via-[#D9268C] to-[#0E94B4] px-4 text-[13px] font-medium text-white shadow-[0_0_24px_rgba(238,46,152,0.4)] transition-[transform,filter,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03] hover:brightness-110 hover:shadow-[0_0_32px_rgba(58,232,255,0.45)] sm:h-11 sm:px-5 sm:text-[14px] md:px-6"
           >
             Volunteer Now
-          </a>
+          </button>
 
           <button
             type="button"
