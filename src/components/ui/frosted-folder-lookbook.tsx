@@ -44,6 +44,7 @@ export type FrostedFolderLookbookProps = {
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
+  onSelectSheet?: (sheet: FolderSheet, index: number) => void
   height?: string
   className?: string
 }
@@ -109,7 +110,7 @@ function layoutFor(W: number, H: number, n: number, hasHint: boolean) {
 
   const maxWFromWidth = (W - g * 2 - gap * (cols - 1)) / (cols + turn * 2)
   const maxWFromHeight = (H - vp * 2 - hintH - gap * (rows - 1)) / rows / PRINT_RATIO
-  const maxWFromFolder = rows > 1 ? fh * 0.285 : fw * 0.54
+  const maxWFromFolder = fh * 0.29
   const pw = Math.max(92, Math.floor(Math.min(maxWFromWidth, maxWFromHeight, maxWFromFolder)))
   const ph = Math.round(pw * PRINT_RATIO)
 
@@ -275,7 +276,7 @@ const CSS =
   ".ffl-pclip{position:absolute;left:5.6%;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}" +
   ".ffl-bclip{position:absolute;z-index:9;left:0;top:0;overflow:visible;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.55))}" +
   ".ffl-open{cursor:pointer}" +
-  ".ffl-open .ffl-in{cursor:default}" +
+  ".ffl-open .ffl-in{cursor:zoom-in}" +
   ".ffl-hint{position:absolute;z-index:12;left:0;right:0;margin:0 auto;width:max-content;display:flex;align-items:center;gap:.8em;padding:0 18px;border:1px solid color-mix(in srgb,var(--ffl-tint) 42%,transparent);background:rgba(11,7,24,.84);backdrop-filter:blur(10px);cursor:pointer;color:rgba(232,230,244,.86);font:inherit;font-size:11px;font-weight:500;line-height:1;letter-spacing:.22em;text-transform:uppercase;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.55);transition:color .25s,border-color .25s,transform .2s}" +
   ".ffl-hint:hover{color:#ffffff;border-color:color-mix(in srgb,var(--ffl-tint) 82%,#fff);transform:translateY(-1px)}" +
   ".ffl-hint:focus-visible{outline:1px solid color-mix(in srgb,var(--ffl-tint) 80%,#fff);outline-offset:2px}" +
@@ -300,6 +301,7 @@ export function FrostedFolderLookbook({
   open: controlledOpen,
   defaultOpen = false,
   onOpenChange,
+  onSelectSheet,
   height = "100svh",
   className,
 }: FrostedFolderLookbookProps) {
@@ -557,11 +559,22 @@ export function FrostedFolderLookbook({
               }}
               className="ffl-sheet"
               style={{ width: pw, height: L ? L.ph : 0 }}
-              role="group"
+              role={open && onSelectSheet ? "button" : "group"}
+              tabIndex={open && onSelectSheet ? 0 : undefined}
               aria-label={(sh.code ? sh.code + ": " : "") + sh.title}
               aria-hidden={!open}
               onClick={(e) => {
-                if (m.current.open) e.stopPropagation()
+                if (m.current.open) {
+                  e.stopPropagation()
+                  onSelectSheet?.(sh, i)
+                }
+              }}
+              onKeyDown={(e) => {
+                if (m.current.open && onSelectSheet && (e.key === "Enter" || e.key === " ")) {
+                  e.preventDefault()
+                  e.stopPropagation()
+                  onSelectSheet(sh, i)
+                }
               }}
             >
               <div className="ffl-in">
