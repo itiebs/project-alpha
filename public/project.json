@@ -2,6 +2,6 @@
   "name": "Project Alpha",
   "description": "An interactive campus-wide QR-code scavenger hunt and biomedical puzzle trail organized by the IEEE EMBS Student Branch Chapter of IIT. Features parallel routes across campus, server-timed scoring, and an interactive space-warp WebGL experience.",
   "status": "Coming Soon",
-  "thumbnail": "/logo.png",
+  "thumbnail": "/thumbnail.jpg",
   "order": 1
 }
