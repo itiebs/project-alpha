@@ -70,10 +70,10 @@ const VICE_CHAIRS_SHEETS: FolderSheet[] = [
     detail: "Project Vice Chair of Logistics",
   },
   {
-    image: "/team/slot-oc.webp",
-    alt: "Vice Chairperson for Technical, Project Alpha",
+    image: "/team/saajid.webp",
+    alt: "Saajid Aman, Project Vice Chair for Technical",
     code: "PROJECT",
-    title: "Vice Chairperson for Technical",
+    title: "Saajid Aman",
     detail: "Project Vice Chair for Technical",
   },
 ];
